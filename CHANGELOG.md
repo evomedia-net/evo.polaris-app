@@ -16,6 +16,7 @@ and the release moves them under its version.
 
 ### Changed
 
+- **store:** the store apps now bundle polaris 0.0.1.0.75 (was 0.0.1.0.70); Android versionCode 1000075, iOS 0.1.75 (1000075)
 - **e2e:** `e2e/package.json` lists Appium's install script, pinned to its version. npm 12, which the workstation now runs, runs a dependency's install script only if `allowScripts` in package.json lists it. The script installs extra drivers only when an install asks for them with `--drivers`, and the UiAutomator2 driver is already a dependency here, so the approval keeps installs as they were under npm 11 ([#6](https://github.com/evomedia-net/evo.polaris-app/pull/6))
 
 ### Maintenance
