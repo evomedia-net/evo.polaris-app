@@ -69,10 +69,8 @@ def test_location_comes_through_androids_own_permission_dialog(driver):
         assert text_of(driver, "placeWhere").startswith("29.76° N, 95.37° W")
 
 
-# Strict, and only for an assertion: when polaris fixes it this turns red as a
-# reminder to drop the marker, and a broken session is still an error.
-@pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason="evo.polaris#300: the readout shows '-95.3698° W', a minus and a hemisphere")
+# evo.polaris#300 showed '-95.3698° W', a minus and a hemisphere together;
+# fixed in the polaris this app bundles since 0.0.1.0.75.
 def test_the_position_readout_shows_the_hemisphere_without_a_minus_sign(driver):
     with web(driver):
         place_by_hand(driver)
