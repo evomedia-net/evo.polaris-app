@@ -49,9 +49,9 @@ One tap finds Polaris, the planets, the ISS and galaxies. Free, offline, no ads.
 ### Full description (4000)
 
 ```
-evo.polaris is a free, open-source sky guide and polar-alignment app. One tap finds Polaris, the International Space Station, the planets, 28 constellations and the fifteen brightest galaxies, and it gives you the numbers to align a star tracker or equatorial mount.
+Created for disabled users, by a disabled user, for all users.
 
-Made for every astronomer, including astronomers with physical disabilities, limited fine motor control or low vision. It is made by a disabled astronomer, and everyone else gets an app that is simply easier to use at night.
+evo.polaris is a free, open-source sky guide and polar-alignment app. One tap finds Polaris, the International Space Station, the planets, 28 constellations and the fifteen brightest galaxies, and it gives you the numbers to align a star tracker or equatorial mount.
 
 FIND THINGS IN THE SKY
 • The sky as it is tonight: 9,096 stars, the Milky Way, and constellation artwork you can turn on or off.
@@ -66,8 +66,8 @@ ALIGN YOUR MOUNT
 • Both hemispheres: south of the equator it aims at the south celestial pole.
 
 EASY TO USE, DAY OR NIGHT
-• Single taps only: nothing needs a pinch or a double-tap.
 • Large buttons that stay where they are.
+• No pinching, no dragging, no multi-finger gestures needed: single taps do everything. Pinch to zoom and drag to look around still work if you like them.
 • Text up to 1.6 times larger, high-contrast colours, and a WCAG Mode built to meet WCAG 2.2 AA.
 • Reads its numbers out loud.
 • Night Mode: pure red on black, to keep your eyes dark-adapted.
@@ -114,9 +114,9 @@ astronomy,stargazing,polar alignment,star tracker,polaris,night sky,planets,ISS,
 ### Description (4000)
 
 ```
-evo.polaris is a free, open-source sky guide and polar-alignment app. One tap finds Polaris, the International Space Station, the planets, 28 constellations and the fifteen brightest galaxies, and it gives you the numbers to align a star tracker or equatorial mount.
+Created for disabled users, by a disabled user, for all users.
 
-Made for every astronomer, including astronomers with physical disabilities, limited fine motor control or low vision. It is made by a disabled astronomer, and everyone else gets an app that is simply easier to use at night.
+evo.polaris is a free, open-source sky guide and polar-alignment app. One tap finds Polaris, the International Space Station, the planets, 28 constellations and the fifteen brightest galaxies, and it gives you the numbers to align a star tracker or equatorial mount.
 
 FIND THINGS IN THE SKY
 • The sky as it is tonight: 9,096 stars, the Milky Way, and constellation artwork you can turn on or off.
@@ -131,8 +131,8 @@ ALIGN YOUR MOUNT
 • Both hemispheres: south of the equator it aims at the south celestial pole.
 
 EASY TO USE, DAY OR NIGHT
-• Single taps only: nothing needs a pinch or a double-tap.
 • Large buttons that stay where they are.
+• No pinching, no dragging, no multi-finger gestures needed: single taps do everything. Pinch to zoom and drag to look around still work if you like them.
 • Text up to 1.6 times larger, high-contrast colours, and a WCAG Mode built to meet WCAG 2.2 AA.
 • Reads its numbers out loud.
 • Night Mode: pure red on black, to keep your eyes dark-adapted.
