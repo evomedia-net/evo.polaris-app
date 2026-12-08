@@ -8,6 +8,10 @@ and the release moves them under its version.
 
 ## Unreleased
 
+### Fixed
+
+- **android:** automatic backup is off, so the app's saved settings, including the last location used, are never copied to Google Drive, as the privacy policy says ([#10](https://github.com/evomedia-net/evo.polaris-app/issues/10))
+
 ### Added
 
 - **e2e:** Appium end-to-end tests of the Android app on an emulator, in CI on every pull request: Android's location-permission dialog, the speech shim, the system bars in full screen, turning the phone, and WCAG checks in the accessibility tree TalkBack reads ([#5](https://github.com/evomedia-net/evo.polaris-app/pull/5))
