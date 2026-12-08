@@ -7,8 +7,29 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        excludeWebStorageFromBackup()
         return true
+    }
+
+    // The privacy policy promises that the settings polaris saves, the last
+    // location among them, never leave the phone. iOS copies an app's Library
+    // into iCloud and computer backups by default, and WKWebView keeps
+    // localStorage under Library/WebKit, so that folder is marked
+    // excluded-from-backup. It is created first if WebKit has not made it yet,
+    // so the mark is in place before anything is written there, and it covers
+    // everything inside it (#10). Android's twin is allowBackup="false".
+    private func excludeWebStorageFromBackup() {
+        let fileManager = FileManager.default
+        guard let library = fileManager.urls(for: .libraryDirectory, in: .userDomainMask).first else { return }
+        var webKit = library.appendingPathComponent("WebKit", isDirectory: true)
+        do {
+            try fileManager.createDirectory(at: webKit, withIntermediateDirectories: true)
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try webKit.setResourceValues(values)
+        } catch {
+            NSLog("polaris: could not exclude web storage from backup: \(error)")
+        }
     }
 
     func applicationWillResignActive(_ application: UIApplication) {

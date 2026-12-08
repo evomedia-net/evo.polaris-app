@@ -22,3 +22,16 @@ test('Android backup is off, so saved settings and the last location never leave
 test('the app asks for no background location', () => {
   assert.doesNotMatch(manifest, /ACCESS_BACKGROUND_LOCATION/);
 });
+
+// iOS has no manifest switch: the AppDelegate marks Library/WebKit, where
+// WKWebView keeps localStorage, as excluded from iCloud and computer backups.
+const appDelegate = readFileSync(
+  fileURLToPath(new URL('../ios/App/App/AppDelegate.swift', import.meta.url)), 'utf8');
+
+test('iOS keeps the web storage out of iCloud and computer backups, from launch', () => {
+  assert.match(appDelegate, /appendingPathComponent\("WebKit"/);
+  assert.match(appDelegate, /isExcludedFromBackup = true/);
+  const launch = appDelegate.match(/didFinishLaunchingWithOptions[\s\S]*?return true/);
+  assert.ok(launch, 'didFinishLaunching not found');
+  assert.match(launch[0], /excludeWebStorageFromBackup\(\)/);
+});

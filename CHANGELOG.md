@@ -10,7 +10,7 @@ and the release moves them under its version.
 
 ### Fixed
 
-- **android:** automatic backup is off, so the app's saved settings, including the last location used, are never copied to Google Drive, as the privacy policy says ([#10](https://github.com/evomedia-net/evo.polaris-app/issues/10))
+- **android, ios:** the app's saved settings, including the last location used, are kept out of phone backups, as the privacy policy says: Android's automatic backup to Google Drive is off, and on iPhone the web storage folder is excluded from iCloud and computer backups ([#10](https://github.com/evomedia-net/evo.polaris-app/issues/10))
 
 ### Added
 
