@@ -48,16 +48,18 @@ test('the listing describes what exists, and links the policy the stores require
 test('every screenshot and graphic is the size its store asks for', () => {
   const size = (rel) => { const b = readFileSync(`${ROOT}/${rel}`); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
   for (const d of DEVICES) {
-    for (const s of SCENES) {
-      assert.deepEqual(size(`${d.dir}/${d.prefix}-${s.name}.png`), [d.w * d.dpr, d.h * d.dpr], `${d.prefix}-${s.name}`);
+    for (const s of SCENES.filter((x) => !d.scenes || d.scenes.includes(x.name))) {
+      assert.deepEqual(size(`${d.dir}/${d.prefix}-${s.name}.png`), [Math.round(d.w * d.dpr), Math.round(d.h * d.dpr)], `${d.prefix}-${s.name}`);
     }
   }
   assert.deepEqual(size('store/play/icon-512.png'), [512, 512]);
   assert.deepEqual(size('store/play/feature-graphic-1024x500.png'), [1024, 500]);
   // Play: no side over 3840, and the long side at most twice the short.
-  for (const s of SCENES) {
-    const [w, h] = size(`store/play/phone-${s.name}.png`);
-    assert.ok(Math.max(w, h) <= 3840 && Math.max(w, h) <= 2 * Math.min(w, h), `phone-${s.name} is ${w}x${h}`);
+  for (const d of DEVICES.filter((x) => x.dir === 'store/play')) {
+    for (const s of SCENES.filter((x) => !d.scenes || d.scenes.includes(x.name))) {
+      const [w, h] = size(`store/play/${d.prefix}-${s.name}.png`);
+      assert.ok(Math.max(w, h) <= 3840 && Math.max(w, h) <= 2 * Math.min(w, h), `${d.prefix}-${s.name} is ${w}x${h}`);
+    }
   }
   assert.ok(statSync(`${ROOT}/store/screenshot-captions.json`).size > 0);
 });
