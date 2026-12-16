@@ -8,6 +8,10 @@ and the release moves them under its version.
 
 ## Unreleased
 
+### Fixed
+
+- **android, ios:** the app's saved settings, including the last location used, are kept out of phone backups, as the privacy policy says: Android's automatic backup to Google Drive is off, and on iPhone the web storage folder is excluded from iCloud and computer backups ([#10](https://github.com/evomedia-net/evo.polaris-app/issues/10))
+
 ### Added
 
 - **e2e:** Appium end-to-end tests of the Android app on an emulator, in CI on every pull request: Android's location-permission dialog, the speech shim, the system bars in full screen, turning the phone, and WCAG checks in the accessibility tree TalkBack reads ([#5](https://github.com/evomedia-net/evo.polaris-app/pull/5))
