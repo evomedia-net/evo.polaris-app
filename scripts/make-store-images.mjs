@@ -37,11 +37,17 @@ const RES = join(ROOT, 'android/app/src/main/res');
 export const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 
 // The store screenshot sizes, in CSS pixels times the device ratio:
-//   Play phone   1080 x 2160 -- 2:1, the longest Play accepts
+//   Play phone   1020 x 2040 -- 2:1, the longest Play accepts. 425 CSS px
+//                wide, as a large phone such as a Pixel Pro is: at 360 the
+//                buttons covered far more of the sky than a real phone shows
+//   Play 7" tablet   1200 x 1920 -- 600 x 960 CSS px
+//   Play 10" tablet  1600 x 2560 -- 800 x 1280 CSS px
 //   iPhone 6.9"  1320 x 2868 -- the size App Store Connect asks for first
-//   iPad 13"     2064 x 2752 -- also used for Play's tablet slot
+//   iPad 13"     2064 x 2752
 export const DEVICES = [
-  { dir: 'store/play', prefix: 'phone', w: 360, h: 720, dpr: 3 },
+  { dir: 'store/play', prefix: 'phone', w: 425, h: 850, dpr: 2.4 },
+  { dir: 'store/play', prefix: 'tablet-7', w: 600, h: 960, dpr: 2, tablet: true },
+  { dir: 'store/play', prefix: 'tablet-10', w: 800, h: 1280, dpr: 2, tablet: true },
   { dir: 'store/ios', prefix: 'iphone-6.9', w: 440, h: 956, dpr: 3 },
   { dir: 'store/ios', prefix: 'ipad-13', w: 1032, h: 1376, dpr: 2, tablet: true },
 ];
@@ -218,8 +224,8 @@ async function graphics(send, frameId) {
 }
 
 async function screens(send) {
-  for (const dev of DEVICES) {
-    // ONLY=3-galaxy re-shoots one scene.
+  for (const dev of DEVICES.filter((d) => !process.env.DEVICE || d.prefix === process.env.DEVICE)) {
+    // ONLY=3-galaxy re-shoots one scene; DEVICE=phone shoots one device.
     for (const scene of SCENES.filter((s) => !process.env.ONLY || s.name === process.env.ONLY)) {
       await send('Emulation.setDeviceMetricsOverride', { width: dev.w, height: dev.h, deviceScaleFactor: dev.dpr, mobile: true });
       await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
