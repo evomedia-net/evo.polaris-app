@@ -20,7 +20,7 @@ and the release moves them under its version.
 
 ### Changed
 
-- **store:** the Play phone screenshots are taken 425 px wide, as on a large phone, instead of 360 px, where the buttons covered most of the sky; and there are now Play 7" and 10" tablet screenshots (`store/play/tablet-7-*`, `tablet-10-*`)
+- **store:** the Play phone screenshots are taken 425 px wide, as on a large phone, instead of 360 px, where the buttons covered most of the sky; and there are now Play 7" and 10" tablet screenshots, upright and, for the sky scenes, on their side (`store/play/tablet-7-*`, `tablet-10-*`, `*-land-*`). The stars are shot two steps brighter, and the large-text shot is the tracker card, since in full screen at that size the zoom buttons step up above the pad (evo.polaris#307)
 - **store:** the store apps now bundle polaris 0.0.1.0.76 (was 0.0.1.0.75); Android versionCode 1000076, iOS 0.1.76 (1000076). It drops the Open-Meteo elevation lookup (evo.polaris#305), so the app sends nothing about the person, and the store privacy answers become Google Play "No data collected" and Apple "Data Not Collected"
 - **store:** the listing description opens with "Created for disabled users, by a disabled user, for all users.", and says plainly that no pinch, drag or multi-finger gesture is needed, while pinch-to-zoom and dragging still work
 - **store:** the store apps now bundle polaris 0.0.1.0.75 (was 0.0.1.0.70); Android versionCode 1000075, iOS 0.1.75 (1000075). It carries the fix for the longitude readout showing a minus and a hemisphere together (evo.polaris#300), so that e2e test is no longer marked as expected to fail
