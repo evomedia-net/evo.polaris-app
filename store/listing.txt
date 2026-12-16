@@ -75,6 +75,8 @@ Full description (4000)
 
     Free and open source: github.com/evomedia-net/evo.polaris
 
+    The screenshots are real: captures of the app's own screens, saved by a script. None of them was made or edited with AI.
+
 Category
 ~~~~~~~~
 
@@ -134,6 +136,8 @@ Description (4000)
     • No account, no ads, no tracking. Your position stays on your phone.
 
     Free and open source: github.com/evomedia-net/evo.polaris
+
+    The screenshots are real: captures of the app's own screens, saved by a script. None of them was made or edited with AI.
 
 Primary category
 ~~~~~~~~~~~~~~~~

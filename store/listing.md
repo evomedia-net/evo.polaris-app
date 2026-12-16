@@ -77,6 +77,8 @@ PRIVATE AND OFFLINE
 • No account, no ads, no tracking. Your position stays on your phone.
 
 Free and open source: github.com/evomedia-net/evo.polaris
+
+The screenshots are real: captures of the app's own screens, saved by a script. None of them was made or edited with AI.
 ```
 
 ### Category
@@ -142,6 +144,8 @@ PRIVATE AND OFFLINE
 • No account, no ads, no tracking. Your position stays on your phone.
 
 Free and open source: github.com/evomedia-net/evo.polaris
+
+The screenshots are real: captures of the app's own screens, saved by a script. None of them was made or edited with AI.
 ```
 
 ### Primary category
