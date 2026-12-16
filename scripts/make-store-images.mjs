@@ -50,8 +50,8 @@ export const DEVICES = [
   { dir: 'store/play', prefix: 'tablet-7', w: 600, h: 960, dpr: 2, tablet: true },
   { dir: 'store/play', prefix: 'tablet-10', w: 800, h: 1280, dpr: 2, tablet: true },
   // The tablets on their side too, for the sky scenes: 1920 x 1200 and 2560 x 1600.
-  { dir: 'store/play', prefix: 'tablet-7-land', w: 960, h: 600, dpr: 2, tablet: true, scenes: ['2-sky', '3-galaxy', '4-night'] },
-  { dir: 'store/play', prefix: 'tablet-10-land', w: 1280, h: 800, dpr: 2, tablet: true, scenes: ['2-sky', '3-galaxy', '4-night'] },
+  { dir: 'store/play', prefix: 'tablet-7-land', w: 960, h: 600, dpr: 2, tablet: true, scenes: ['2-sky', '3-galaxy', '4-night', '6-aquarius', '7-capricornus'] },
+  { dir: 'store/play', prefix: 'tablet-10-land', w: 1280, h: 800, dpr: 2, tablet: true, scenes: ['2-sky', '3-galaxy', '4-night', '6-aquarius', '7-capricornus'] },
   { dir: 'store/ios', prefix: 'iphone-6.9', w: 440, h: 956, dpr: 3 },
   { dir: 'store/ios', prefix: 'ipad-13', w: 1032, h: 1376, dpr: 2, tablet: true },
 ];
@@ -59,6 +59,26 @@ export const DEVICES = [
 /** Dallas, 22:30 local on 10 October 2026 -- the same night polaris's own PWA screenshots use. */
 const PLACE = { lat: 32.8, lon: -96.8, altitude: 150 };
 const NIGHT = Date.UTC(2026, 9, 11, 3, 30);
+
+/** Full screen, step the Constellations button to the one named, zoom right out, hide the pad. */
+function wideOn(re) {
+  return `document.getElementById('fullBtn').click(); await wait(700);
+          const th = document.getElementById('trackHead');
+          if (th.getAttribute('aria-expanded') !== 'true') { th.click(); await wait(300); }
+          for (let i = 0; i < 40; i++) {
+            document.getElementById('tgtConst').click(); await wait(700);
+            if (${re}.test(document.getElementById('skyAnnounce')?.textContent || '')) break;
+          }
+          if (th.getAttribute('aria-expanded') === 'true') { th.click(); await wait(300); }
+          for (let i = 0; i < 8; i++) { document.getElementById('fullOut').click(); await wait(250); }
+          // Back to Auto Mode, which a phone would be in with the art filling
+          // the sky; with no compass to read here, the view stays put.
+          const fm = document.getElementById('fullMode');
+          if (/Auto/.test(fm.textContent)) { fm.click(); await wait(500); }
+          for (const n of document.querySelectorAll('button')) if (n.textContent.trim() === 'Got it') n.click();
+          const st = document.createElement('style'); st.textContent = '#fullPan{display:none!important}';
+          document.head.append(st); await wait(600);`;
+}
 
 // Each scene: what it shows, in the words a store listing can reuse, and how
 // to reach it from a fresh load. Full screen is the app's own button.
@@ -86,6 +106,16 @@ export const SCENES = [
     caption: 'Night Mode: pure red on black, to keep your eyes dark-adapted',
     setup: `document.getElementById('fullBtn').click(); await wait(700);
             for (let i = 0; i < 2; i++) { document.getElementById('fullOut').click(); await wait(250); }` },
+  // Zoomed all the way out on a zodiac figure that is up tonight, with the
+  // art whole, as Auto Mode shows it: the arrow pad is Manual Mode's, and
+  // Auto Mode hides it once the phone's compass is read. Headless Chrome has
+  // no compass, so the pad is hidden here by style.
+  { name: '6-aquarius', night: false,
+    caption: 'Zoom out and the zodiac figures are drawn whole on the stars',
+    setup: wideOn(/^Aquarius/) },
+  { name: '7-capricornus', night: false,
+    caption: 'The constellations as they stand tonight, one press each, here Capricornus',
+    setup: wideOn(/^Capricornus/) },
   // Large text on the tracker card, not in full screen: at 1.45 the sky
   // view's zoom grid steps up above the pad (it would touch the pad beside
   // it on a 425px phone), which is right for the app and odd in a picture.
