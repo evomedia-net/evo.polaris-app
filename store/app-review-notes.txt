@@ -17,7 +17,7 @@ Notes for the reviewer
     4. Use the Up, Down, Left and Right buttons to move around: no need to hold the phone to the sky.
     5. Press "Use Night Mode" for the red-on-black display, and "A+" for larger text.
 
-    The app works with no network connection. Only the ISS position and an optional elevation lookup use the internet.
+    The app works with no network connection. Only the ISS position uses the internet, and that request carries nothing about the person: just times.
 
 The case under guideline 4.2
 ----------------------------

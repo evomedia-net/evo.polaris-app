@@ -73,7 +73,7 @@ EASY TO USE, DAY OR NIGHT
 • Night Mode: pure red on black, to keep your eyes dark-adapted.
 
 PRIVATE AND OFFLINE
-• Works with no signal: everything is worked out on your phone. Only the ISS position, and an optional elevation lookup, use the internet.
+• Works with no signal: everything is worked out on your phone. Only the ISS position uses the internet, and it sends nothing about you.
 • No account, no ads, no tracking. Your position stays on your phone.
 
 Free and open source: github.com/evomedia-net/evo.polaris
@@ -138,7 +138,7 @@ EASY TO USE, DAY OR NIGHT
 • Night Mode: pure red on black, to keep your eyes dark-adapted.
 
 PRIVATE AND OFFLINE
-• Works with no signal: everything is worked out on your phone. Only the ISS position, and an optional elevation lookup, use the internet.
+• Works with no signal: everything is worked out on your phone. Only the ISS position uses the internet, and it sends nothing about you.
 • No account, no ads, no tracking. Your position stays on your phone.
 
 Free and open source: github.com/evomedia-net/evo.polaris
