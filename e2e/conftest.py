@@ -70,6 +70,15 @@ def driver():
     opts.set_capability("appium:autoWebviewTimeout", 30_000)
     drv = webdriver.Remote(APPIUM_URL, options=opts)
     drv.orientation = "PORTRAIT"
+    # Android's "Viewing full screen -- swipe down to exit" card appears the
+    # first time an app goes full screen. It is a window of its own, and while
+    # it is up the accessibility tree UiAutomator reads is that card alone: no
+    # WebView, no "Exit full screen". It slides in a moment after the bars
+    # hide, so a test that pressed "Got it" straight away sometimes found
+    # nothing yet, and the next lookup failed. That was most of the flake in
+    # #9. Mark the card as already seen, as it is on any phone that has used
+    # full screen before.
+    adb(drv, "shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     yield drv
     try:
         adb(drv, "shell", "settings", "put", "system", "font_scale", "1.0")

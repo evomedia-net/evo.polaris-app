@@ -107,8 +107,13 @@ def _bars_visible(drv) -> bool:
 
 
 def _tap_native(drv, label: str) -> None:
-    """A real touch on the screen, found by the name Android's accessibility tree gives it."""
-    drv.find_element(AppiumBy.XPATH, f'//*[@text="{label}" or @content-desc="{label}"]').click()
+    """A real touch on the screen, found by the name Android's accessibility tree gives it.
+
+    Waited for: the WebView rebuilds its accessibility tree after a change
+    such as entering full screen, and a lookup in between finds nothing.
+    """
+    xpath = f'//*[@text="{label}" or @content-desc="{label}"]'
+    wait(drv).until(lambda d: d.find_elements(AppiumBy.XPATH, xpath))[0].click()
 
 
 def test_full_screen_hides_the_phones_status_and_navigation_bars(driver):
@@ -198,8 +203,7 @@ def _sweep(drv) -> dict:
     with web(drv):
         drv.execute_script("window.scrollTo(0, 0)")
     for _ in range(60):
-        root = ET.fromstring(drv.page_source.encode("utf-8"))
-        webview = next(root.iter("android.webkit.WebView"))
+        webview = _webview_tree(drv)
         for node in webview.iter():
             if node is webview or not node.get("bounds"):
                 continue
@@ -215,7 +219,45 @@ def _sweep(drv) -> dict:
             drv.execute_script("window.scrollBy(0, innerHeight * 0.6)")
             if drv.execute_script("return scrollY") == before:
                 break
+    _remeasure_small(drv, found, dp)
     return found
+
+
+def _webview_tree(drv):
+    """The WebView's node in the native tree, waiting out a moment when it is being rebuilt."""
+    import xml.etree.ElementTree as ET
+
+    def ready(d):
+        root = ET.fromstring(d.page_source.encode("utf-8"))
+        return next((w for w in root.iter("android.webkit.WebView") if len(list(w.iter())) > 1), False)
+    return wait(drv).until(ready, "the WebView never appeared in the accessibility tree")
+
+
+def _remeasure_small(drv, found: dict, dp: float) -> None:
+    """Measure again, in the middle of the screen, any control that only ever looked small.
+
+    The sweep scrolls by a fixed step, so a control can land under the pinned
+    header or the bottom edge on every screen and only ever be seen clipped:
+    "Show me in the live sky view" once measured 254 x 20 dp that way (#9).
+    A control the app gives an id is scrolled to the centre and read whole.
+    """
+    import xml.etree.ElementTree as ET
+
+    for (cls, rid, name), (w, h) in list(found.items()):
+        if not rid or (w >= 24 and h >= 24):
+            continue
+        with web(drv):
+            shown = drv.execute_script(
+                "const e = document.getElementById(arguments[0]);"
+                "if (!e || !e.getClientRects().length) return false;"
+                "e.scrollIntoView({block: 'center', inline: 'center'}); return true;", rid)
+        if not shown:
+            continue
+        root = ET.fromstring(drv.page_source.encode("utf-8"))
+        for node in root.iter():
+            if node.get("resource-id") == rid and node.get("bounds"):
+                x1, y1, x2, y2 = _bounds(node)
+                found[(cls, rid, name)] = (max(w, round((x2 - x1) * dp)), max(h, round((y2 - y1) * dp)))
 
 
 def _every_state(drv) -> dict:
