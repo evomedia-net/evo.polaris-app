@@ -126,6 +126,11 @@ def test_full_screen_hides_the_phones_status_and_navigation_bars(driver):
     # The first time, Android explains how to get out; a person presses Got it.
     for notice in driver.find_elements(AppiumBy.XPATH, '//*[@text="Got it"]'):
         notice.click()
+    # And the sky fills the whole screen: no strip where the bars were, the
+    # height of a camera hole, which is what Capacitor's padding left (#15).
+    with web(driver):
+        wait(driver).until(lambda d: d.execute_script(
+            "return Math.abs(innerHeight - screen.height) <= 1 && Math.abs(innerWidth - screen.width) <= 1"))
     _tap_native(driver, "Exit full screen")
     with web(driver):
         wait(driver).until(lambda d: d.execute_script("return !document.fullscreenElement"))
