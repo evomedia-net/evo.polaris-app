@@ -57,8 +57,8 @@ export const DEVICES = [
 ];
 
 /** Dallas, 22:30 local on 10 October 2026 -- the same night polaris's own PWA screenshots use. */
-const PLACE = { lat: 32.8, lon: -96.8, altitude: 150 };
-const NIGHT = Date.UTC(2026, 9, 11, 3, 30);
+export const PLACE = { lat: 32.8, lon: -96.8, altitude: 150 };
+export const NIGHT = Date.UTC(2026, 9, 11, 3, 30);
 
 /** Full screen, step the Constellations button to the one named, zoom right out, hide the pad. */
 function wideOn(re) {
@@ -125,6 +125,33 @@ export const SCENES = [
             const c = document.getElementById('settingsCard'); c.open = true; await wait(300);
             c.scrollIntoView(); scrollBy(0, -(document.querySelector('.bar').offsetHeight + 8));` },
 ];
+
+/**
+ * What every screenshot starts from, for any page that loads polaris: the
+ * clock pinned to the night above, and the settings a scene asks for written
+ * before polaris reads them. Shared with make-store-screens-android.mjs, so
+ * the shots from Chrome and the shots from the Android app start the same.
+ */
+export function bootScript(origin, scene) {
+  const seed = { site: PLACE, scale: scene.scale || 1, night: scene.night, trackOpen: false, mode: 'sky', galaxies: true, figures: scene.figures !== false,
+    // Stars two steps brighter than normal (x2.2), so the bright ones show
+    // their glow and spikes even at a store thumbnail's size.
+    starstep: 5, starglow: true };
+  return `
+    (() => {
+      const offset = ${NIGHT} - Date.now();
+      const Real = Date;
+      class Pinned extends Real {
+        constructor(...a) { super(...(a.length ? a : [Real.now() + offset])); }
+        static now() { return Real.now() + offset; }
+      }
+      globalThis.Date = Pinned;
+      if (location.origin === ${JSON.stringify(origin)}) {
+        localStorage.clear();
+        for (const [k, v] of Object.entries(${JSON.stringify(seed)})) localStorage.setItem('polaris.' + k, JSON.stringify(v));
+      }
+    })();`;
+}
 
 function findChrome() {
   const found = [process.env.CHROME,
@@ -267,24 +294,7 @@ async function screens(send) {
       await send('Emulation.setDeviceMetricsOverride', { width: dev.w, height: dev.h, deviceScaleFactor: dev.dpr, mobile: true });
       await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
       await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 8, g: 11, b: 20, a: 1 } });
-      const seed = { site: PLACE, scale: scene.scale || 1, night: scene.night, trackOpen: false, mode: 'sky', galaxies: true, figures: scene.figures !== false,
-        // Stars two steps brighter than normal (x2.2), so the bright ones show
-        // their glow and spikes even at a store thumbnail's size.
-        starstep: 5, starglow: true };
-      const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `
-        (() => {
-          const offset = ${NIGHT} - Date.now();
-          const Real = Date;
-          class Pinned extends Real {
-            constructor(...a) { super(...(a.length ? a : [Real.now() + offset])); }
-            static now() { return Real.now() + offset; }
-          }
-          globalThis.Date = Pinned;
-          if (location.origin === ${JSON.stringify(new URL(BASE).origin)}) {
-            localStorage.clear();
-            for (const [k, v] of Object.entries(${JSON.stringify(seed)})) localStorage.setItem('polaris.' + k, JSON.stringify(v));
-          }
-        })();` });
+      const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: bootScript(new URL(BASE).origin, scene) });
       await send('Page.navigate', { url: `${BASE}/` });
       await sleep(3500);
       await send('Runtime.evaluate', {

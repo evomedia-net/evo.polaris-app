@@ -20,7 +20,8 @@
     "sync": "node scripts/fetch-site.mjs && node scripts/store-version.mjs --apply && cap sync",
     "docs:twins": "node scripts/md-txt.mjs",
     "docs:check": "node scripts/md-txt.mjs --check",
-    "store-version": "node scripts/store-version.mjs --apply"
+    "store-version": "node scripts/store-version.mjs --apply",
+    "store-screens:android": "node scripts/make-store-screens-android.mjs"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "8.0.2",
