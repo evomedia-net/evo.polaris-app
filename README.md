@@ -41,17 +41,25 @@ Neither store takes polaris's five-part version, so
 `scripts/store-version.mjs` maps it, and both stores refuse an upload whose
 number is not higher than the last:
 
-| Store | Field | From polaris 0.0.1.0.69 |
-| --- | --- | --- |
-| Google Play | versionName | 0.0.1.0.69 |
-| Google Play | versionCode | 1000069 |
-| App Store | version (MARKETING_VERSION) | 0.1.69 |
-| App Store | build (CURRENT_PROJECT_VERSION) | 1000069 |
+| Store | Field | polaris 0.0.1.0.76 | Its first shell revision |
+| --- | --- | --- | --- |
+| Google Play | versionName | 0.0.1.0.76 | 0.0.1.0.76-1 |
+| Google Play | versionCode | 10000760 | 10000761 |
+| App Store | version (MARKETING_VERSION) | 0.1.76 | 0.1.76 |
+| App Store | build (CURRENT_PROJECT_VERSION) | 10000760 | 10000761 |
 
-The order of polaris versions is kept while rc, beta and alpha stay under 10
-and build under 100000; past that the script stops rather than hand a store
-a number that goes backwards. The numbers come from polaris, so each store
-upload carries a new polaris release.
+The last digit of the versionCode is the **shell revision**, `polaris.shell`
+in `package.json`. Set it to 1, 2 and so on when the app around polaris
+changes and needs a store upload with no new polaris release; set it back to
+0 (or remove it) when you move to a new polaris version. The next polaris
+release is always higher than any shell revision of the one before. The
+digit arrived at 0.0.1.0.76, whose only earlier Play upload was 1000076, so
+every number from here on is above it.
+
+The order is kept while rc, beta and alpha stay under 10, build under 100000
+and the shell revision under 10, up to Play's ceiling of 2,100,000,000
+(polaris 2.1.0.0.0). Past any of those the script stops rather than hand a
+store a number that goes backwards.
 
 ## What the shell adds
 
@@ -63,6 +71,12 @@ upload carries a new polaris release.
   itself.
 - **Full screen hides the phone's bars.** Entering full screen hides the
   status and navigation bars; leaving shows them again.
+- **Full screen fills the screen, camera hole included.** With the bars
+  showing, the app's window keeps clear of them and of a camera hole or
+  notch. In full screen it keeps clear of nothing, so the sky reaches every
+  edge, and the hole's position is passed to the page so polaris's controls
+  stay out from under it. The padding is done in `MainActivity.java`, with
+  Capacitor's own inset handling turned off in `capacitor.config.json`.
 
 Permissions are only the ones polaris uses:
 
