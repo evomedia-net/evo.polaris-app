@@ -10,6 +10,8 @@ and the release moves them under its version.
 
 ### Fixed
 
+- **e2e:** the Android end-to-end tests no longer fail at random. Android's one-time "Viewing full screen" card hid the app from the accessibility tree, and a control measured half under the screen edge read as too small ([#9](https://github.com/evomedia-net/evo.polaris-app/issues/9))
+
 - **android:** full screen fills the whole screen on a phone with a camera hole, which is most current Android phones. It used to leave a black strip across the top where the status bar had been, and the controls now keep clear of the hole ([#15](https://github.com/evomedia-net/evo.polaris-app/issues/15))
 
 - **android, ios:** the app's saved settings, including the last location used, are kept out of phone backups, as the privacy policy says: Android's automatic backup to Google Drive is off, and on iPhone the web storage folder is excluded from iCloud and computer backups ([#10](https://github.com/evomedia-net/evo.polaris-app/issues/10))
