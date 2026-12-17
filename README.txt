@@ -147,6 +147,28 @@ scripts/make-store-images.mjs draws the images and the native icons and
 launch screens from a running polaris with headless Chrome, so a new polaris
 release is one re-run from new store images.
 
+The Google Play screenshots come from the Android app itself instead:
+scripts/make-store-screens-android.mjs drives the installed app on an
+Android emulator and saves the screen exactly as the phone shows it, status
+bar included. Each shot is a real capture; nothing is drawn or edited
+afterwards. To re-shoot:
+
+1. Start one emulator with the app installed: a phone with a camera hole for
+   phone, a Pixel Tablet for the tablet sets.
+2. npm run store-screens:android (or DEVICE=tablet-10 ... for one set,
+   ONLY=2-sky for one scene).
+
+The script:
+
+- sets the screen to each Play size with wm size and wm density, and
+  turns it for the landscape sets;
+- puts the status bar in demo mode (10:30, full battery, no notifications);
+- holds the emulator's virtual phone up to the sky with its motion sensors,
+  so Auto Mode follows it as it would a real phone: at Polaris, or at the
+  constellation a zodiac shot tracks, correcting by the app's own Az/Alt
+  readout until it is within a degree;
+- puts every setting back when it finishes.
+
 Tests
 -----
 

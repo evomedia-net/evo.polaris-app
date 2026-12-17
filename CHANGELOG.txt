@@ -14,14 +14,13 @@ Fixed
 ~~~~~
 
 - android: full screen fills the whole screen on a phone with a camera hole, which is most current Android phones. It used to leave a black strip across the top where the status bar had been, and the controls now keep clear of the hole (#15 (https://github.com/evomedia-net/evo.polaris-app/issues/15))
-
 - android, ios: the app's saved settings, including the last location used, are kept out of phone backups, as the privacy policy says: Android's automatic backup to Google Drive is off, and on iPhone the web storage folder is excluded from iCloud and computer backups (#10 (https://github.com/evomedia-net/evo.polaris-app/issues/10))
 
 Added
 ~~~~~
 
+- store: the Google Play screenshots are taken inside the Android app on an emulator, with the virtual phone held up to the sky so Auto Mode shows what a person would see (#17 (https://github.com/evomedia-net/evo.polaris-app/pull/17))
 - store: a shell revision in the store version numbers, so a change to the app alone can go to the stores without a new polaris release. The first one is 0.0.1.0.76-1, versionCode 10000761 (#15 (https://github.com/evomedia-net/evo.polaris-app/issues/15))
-
 - e2e: Appium end-to-end tests of the Android app on an emulator, in CI on every pull request: Android's location-permission dialog, the speech shim, the system bars in full screen, turning the phone, and WCAG checks in the accessibility tree TalkBack reads (#5 (https://github.com/evomedia-net/evo.polaris-app/pull/5))
 - store: app icons, screenshots and listing text, store version numbers, Android release signing and a TestFlight upload (#3 (https://github.com/evomedia-net/evo.polaris-app/pull/3))
 - bundle the released polaris in a Capacitor shell for Google Play and the App Store (#1 (https://github.com/evomedia-net/evo.polaris-app/pull/1))
