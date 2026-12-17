@@ -11,11 +11,18 @@ import vm from 'node:vm';
 const src = readFileSync(fileURLToPath(new URL('../src/native-shim.js', import.meta.url)), 'utf8');
 
 /** Run the shim in a fake window; returns the window and what reached the plugins. */
-function run({ platform = 'android', native = true, capacitor = true } = {}) {
+function run({ platform = 'android', native = true, capacitor = true, sheets = [] } = {}) {
   const calls = [];
   const listeners = {};
-  const window = {};
-  const document = { fullscreenElement: null, addEventListener: (t, f) => { listeners[t] = f; } };
+  const winListeners = {};
+  const rootStyle = {};
+  const window = { addEventListener: (t, f) => { winListeners[t] = f; } };
+  const document = {
+    fullscreenElement: null,
+    addEventListener: (t, f) => { listeners[t] = f; },
+    styleSheets: sheets,
+    documentElement: { style: { setProperty: (k, v) => { rootStyle[k] = v; } } },
+  };
   if (capacitor) {
     window.Capacitor = {
       isNativePlatform: () => native,
@@ -33,7 +40,18 @@ function run({ platform = 'android', native = true, capacitor = true } = {}) {
     };
   }
   vm.runInNewContext(src, { window, document, Object, String, Promise });
-  return { window, document, calls, listeners };
+  return { window, document, calls, listeners, winListeners, rootStyle };
+}
+
+/** A stand-in for one CSS rule: its declarations, readable and writable as the CSSOM's are. */
+function rule(decls) {
+  const props = Object.keys(decls);
+  const style = Object.assign([...props], {
+    getPropertyValue: (p) => decls[p],
+    getPropertyPriority: () => '',
+    setProperty: (p, v) => { decls[p] = v; },
+  });
+  return { style, decls };
 }
 
 test('in a browser it does nothing', () => {
@@ -69,4 +87,33 @@ test('full screen hides the phone\'s bars, and leaving shows them', async () => 
   listeners.fullscreenchange();
   await new Promise((r) => setTimeout(r, 0));
   assert.deepEqual(calls, [['hide'], ['show']]);
+});
+
+test('on Android, polaris\'s safe-area rules also keep clear of the camera hole the app reports (#15)', () => {
+  const top = rule({ top: 'max(0.6rem, env(safe-area-inset-top))', color: 'red' });
+  const land = rule({ left: 'calc(max(0.6rem, env(safe-area-inset-left)) + 9.5rem)' });
+  const media = { cssRules: [land] };
+  const foreign = { get cssRules() { throw new Error('SecurityError'); } };
+  const { window, rootStyle } = run({ sheets: [{ cssRules: [top, media] }, foreign] });
+
+  // Full screen: MainActivity hands over the cutout's inset, in CSS pixels.
+  window.__polarisAppInsets = { top: 48, right: 0, bottom: 0, left: 0 };
+  window.__polarisApplyInsets();
+  assert.equal(top.decls.top, 'max(0.6rem, max(env(safe-area-inset-top), var(--app-inset-top, 0px)))');
+  assert.equal(land.decls.left, 'calc(max(0.6rem, max(env(safe-area-inset-left), var(--app-inset-left, 0px))) + 9.5rem)');
+  assert.equal(top.decls.color, 'red', 'other declarations are left alone');
+  assert.deepEqual(rootStyle, { '--app-inset-top': '48px', '--app-inset-right': '0px', '--app-inset-bottom': '0px', '--app-inset-left': '0px' });
+
+  // Leaving full screen: zeros, and the rules are not folded twice.
+  window.__polarisAppInsets = { top: 0, right: 0, bottom: 0, left: 0 };
+  window.__polarisApplyInsets();
+  assert.equal(rootStyle['--app-inset-top'], '0px');
+  assert.equal((top.decls.top.match(/--app-inset-top/g) || []).length, 1);
+});
+
+test('on iOS the safe-area rules are left to the web view', () => {
+  const top = rule({ top: 'max(0.6rem, env(safe-area-inset-top))' });
+  const { window } = run({ platform: 'ios', sheets: [{ cssRules: [top] }] });
+  assert.equal(window.__polarisApplyInsets, undefined);
+  assert.equal(top.decls.top, 'max(0.6rem, env(safe-area-inset-top))');
 });

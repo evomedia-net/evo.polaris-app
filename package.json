@@ -12,7 +12,8 @@
     "url": "https://github.com/evomedia-net/evo.polaris-app.git"
   },
   "polaris": {
-    "version": "0.0.1.0.76"
+    "version": "0.0.1.0.76",
+    "shell": 1
   },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
